@@ -38,23 +38,15 @@ services:
       - key: CLIENT_URL_RENDER
         sync: false
 
-  # Frontend Static Site
+  # Frontend Web Service
   - type: web
     name: inksphere-web
-    runtime: static
+    runtime: node
     region: oregon
     plan: free
     rootDir: client
     buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    headers:
-      - path: /*
-        name: Cache-Control
-        value: public, max-age=0, must-revalidate
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    startCommand: npx serve -s dist -l 3000
     envVars:
       - key: VITE_API_URL
         sync: false
