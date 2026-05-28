@@ -18,7 +18,7 @@ const register = async (req, res) => {
 
     const user = await User.create({ name, email, password });
 
-    // Send verification OTP
+    // Send verification OTP (non-blocking — don't let SMTP failures block registration)
     const otp = generateOtp();
     await Otp.create({
       user: user._id,
@@ -27,7 +27,10 @@ const register = async (req, res) => {
       expiresAt: new Date(Date.now() + 10 * 60 * 1000),
     });
 
-    await sendOtpEmail(email, otp, 'verification');
+    // Fire and forget — respond immediately, email sends in background
+    sendOtpEmail(email, otp, 'verification').catch((err) => {
+      console.error(`[EMAIL] Failed to send verification OTP to ${email}: ${err.message}`);
+    });
 
     res.status(201).json({
       message: 'Registration successful. Please verify your email.',
@@ -100,7 +103,9 @@ const login = async (req, res) => {
         expiresAt: new Date(Date.now() + 10 * 60 * 1000),
       });
 
-      await sendOtpEmail(user.email, otp, 'login');
+      sendOtpEmail(user.email, otp, 'login').catch((err) => {
+        console.error(`[EMAIL] Failed to send 2FA OTP to ${user.email}: ${err.message}`);
+      });
 
       const tempToken = generateTempToken(user._id);
 
@@ -218,7 +223,9 @@ const resendOtp = async (req, res) => {
       expiresAt: new Date(Date.now() + 10 * 60 * 1000),
     });
 
-    await sendOtpEmail(user.email, otp, type);
+    sendOtpEmail(user.email, otp, type).catch((err) => {
+      console.error(`[EMAIL] Failed to resend OTP to ${user.email}: ${err.message}`);
+    });
 
     res.json({ message: 'OTP sent successfully' });
   } catch (error) {

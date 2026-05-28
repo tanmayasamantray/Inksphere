@@ -17,6 +17,9 @@ const moderatorRoutes = require('./routes/moderator.routes');
 
 const app = express();
 
+// Trust proxy (Render runs behind a reverse proxy)
+app.set('trust proxy', 1);
+
 // Connect to database
 connectDB();
 
