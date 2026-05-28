@@ -1,14 +1,7 @@
-const transporter = require('../config/email');
+const { sendBrevoEmail } = require('../config/email');
 
 const sendEmail = async ({ to, subject, html }) => {
-  const mailOptions = {
-    from: `"Inksphere" <${process.env.SMTP_USER}>`,
-    to,
-    subject,
-    html,
-  };
-
-  await transporter.sendMail(mailOptions);
+  await sendBrevoEmail({ to, subject, html });
 };
 
 const sendOtpEmail = async (email, otp, type = 'login') => {
