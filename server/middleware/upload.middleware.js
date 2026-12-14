@@ -1,7 +1,6 @@
 const multer = require('multer');
 
-// Store file in memory buffer — we upload to Cloudinary manually via upload_stream
-// This avoids the multer-storage-cloudinary v4 / cloudinary SDK v1.x incompatibility
+// Store file in memory buffer; controllers upload it to ImageKit via uploadToImageKit
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB

@@ -11,8 +11,8 @@ const Navbar = () => {
     <nav className="bg-white border-b border-dark-100 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link to="/" className="text-2xl font-bold text-primary-700 font-serif">
-            Inksphere
+          <Link to="/" className="flex items-center">
+            <img src="/brand_name.png" alt="Inksphere" className="h-10 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}

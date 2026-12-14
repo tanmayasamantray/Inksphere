@@ -15,7 +15,7 @@ A full-stack blogging platform built with the MERN stack (MongoDB, Express, Reac
 - **Backend:** Node.js + Express
 - **Database:** MongoDB Atlas
 - **Auth:** JWT + Email OTP (2FA for Admin/Moderator)
-- **Images:** Cloudinary
+- **Images:** ImageKit
 - **Email:** Nodemailer (SMTP)
 - **Charts:** Recharts
 
@@ -24,7 +24,7 @@ A full-stack blogging platform built with the MERN stack (MongoDB, Express, Reac
 ### Prerequisites
 - Node.js 18+
 - MongoDB Atlas account
-- Cloudinary account
+- ImageKit account
 - SMTP email credentials (Gmail recommended)
 
 ### Backend Setup
@@ -50,14 +50,14 @@ npm run dev
 Copy `server/.env.example` to `server/.env` and fill in:
 - `MONGO_URI` - MongoDB Atlas connection string
 - `JWT_SECRET` - Random secret string for JWT
-- `CLOUDINARY_*` - Cloudinary credentials
+- `IMAGEKIT_*` - ImageKit credentials (public key, private key, URL endpoint)
 - `SMTP_*` - Email SMTP credentials
 
 ## Project Structure
 
 ```
 ├── server/
-│   ├── config/          # DB, Cloudinary, Email configs
+│   ├── config/          # DB, ImageKit, Email configs
 │   ├── controllers/     # Route handlers
 │   ├── middleware/      # Auth, roles, upload, validation
 │   ├── models/          # Mongoose schemas

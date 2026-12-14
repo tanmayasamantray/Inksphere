@@ -13,7 +13,7 @@ const UPLOAD_URL = 'https://upload.imagekit.io/api/v1/files/upload';
  * @param {string} folder   - Destination folder in ImageKit (default: /inksphere)
  * @returns {Promise<{url: string, fileId: string, thumbnailUrl: string}>}
  */
-const uploadToImageKit = async (buffer, fileName, folder = '/inksphere') => {
+const uploadToImageKit = async (buffer, fileName, folder = '/inksphere-dev') => {
   const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
   const urlEndpoint = process.env.IMAGEKIT_URL_ENDPOINT;
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authAPI } from '../../api';
 import toast from 'react-hot-toast';
+import PasswordInput from '../../components/common/PasswordInput';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -36,10 +37,12 @@ const Register = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-dark-700 mb-1">Name</label>
+              <label htmlFor="name" className="block text-sm font-medium text-dark-700 mb-1">Name</label>
               <input
+                id="name"
                 type="text"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 className="input-field"
@@ -49,10 +52,12 @@ const Register = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-dark-700 mb-1">Email</label>
+              <label htmlFor="email" className="block text-sm font-medium text-dark-700 mb-1">Email</label>
               <input
+                id="email"
                 type="email"
                 name="email"
+                autoComplete="username"
                 value={formData.email}
                 onChange={handleChange}
                 className="input-field"
@@ -62,10 +67,11 @@ const Register = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-dark-700 mb-1">Password</label>
-              <input
-                type="password"
+              <label htmlFor="password" className="block text-sm font-medium text-dark-700 mb-1">Password</label>
+              <PasswordInput
+                id="password"
                 name="password"
+                autoComplete="new-password"
                 value={formData.password}
                 onChange={handleChange}
                 className="input-field"

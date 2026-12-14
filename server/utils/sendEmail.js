@@ -1,7 +1,7 @@
-const { sendBrevoEmail } = require('../config/email');
+const { sendSmtpEmail } = require('../config/email');
 
 const sendEmail = async ({ to, subject, html }) => {
-  await sendBrevoEmail({ to, subject, html });
+  await sendSmtpEmail({ to, subject, html });
 };
 
 const sendOtpEmail = async (email, otp, type = 'login') => {

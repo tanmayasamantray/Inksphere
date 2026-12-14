@@ -1,42 +1,46 @@
 /**
- * Brevo (formerly Sendinblue) transactional email via HTTP API.
- * No SDK needed — uses built-in fetch.
+ * SMTP email transport via Nodemailer.
+ * Works with any SMTP server (Gmail, Outlook, self-hosted Postfix, etc.).
  */
 
-const BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email';
+const nodemailer = require('nodemailer');
 
-const sendBrevoEmail = async ({ to, subject, html }) => {
-  const apiKey = process.env.BREVO_API_KEY;
-  const senderEmail = process.env.SENDER_EMAIL || 'noreply@inksphere.app';
-  const senderName = process.env.SENDER_NAME || 'Inksphere';
+let transporter;
 
-  if (!apiKey) {
-    throw new Error('BREVO_API_KEY is not configured in .env');
+const getTransporter = () => {
+  if (transporter) return transporter;
+
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    throw new Error('SMTP_HOST, SMTP_USER and SMTP_PASS must be configured in .env');
   }
 
-  const response = await fetch(BREVO_API_URL, {
-    method: 'POST',
-    headers: {
-      'accept': 'application/json',
-      'api-key': apiKey,
-      'content-type': 'application/json',
+  const port = Number(SMTP_PORT) || 587;
+
+  transporter = nodemailer.createTransport({
+    host: SMTP_HOST,
+    port,
+    secure: port === 465, // true for 465 (SSL), false for 587 (STARTTLS)
+    auth: {
+      user: SMTP_USER,
+      pass: SMTP_PASS,
     },
-    body: JSON.stringify({
-      sender: { name: senderName, email: senderEmail },
-      to: [{ email: to }],
-      subject,
-      htmlContent: html,
-    }),
   });
 
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(
-      `Brevo API error (${response.status}): ${error.message || JSON.stringify(error)}`
-    );
-  }
-
-  return response.json();
+  return transporter;
 };
 
-module.exports = { sendBrevoEmail };
+const sendSmtpEmail = async ({ to, subject, html }) => {
+  const senderEmail = process.env.SENDER_EMAIL || process.env.SMTP_USER;
+  const senderName = process.env.SENDER_NAME || 'Inksphere';
+
+  return getTransporter().sendMail({
+    from: `"${senderName}" <${senderEmail}>`,
+    to,
+    subject,
+    html,
+  });
+};
+
+module.exports = { sendSmtpEmail };
